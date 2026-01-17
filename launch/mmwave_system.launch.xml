@@ -1,0 +1,19 @@
+<launch>
+  <arg name="file_path" description="Absolute path to the mmWave text data file" default="/home/ubuntu/mmWave/mmWavedataset/00_RAW_DATASET/mmWave_Sensor/RADAR_DYNAMIC_OBJECT1_MOVEMENT1.txt
+"/>
+  
+  <arg name="cluster_tolerance" default="0.8" description="DBSCAN Cluster Tolerance (meters)"/>
+
+  <node pkg="mmwave_viz" exec="mmwave_visualizer_node" name="mmwave_player" output="screen">
+    <param name="file_path" value="$(var file_path)"/>
+  </node>
+
+  <node pkg="mmwave_dbscan" exec="mmwave_dbscan_node" name="mmwave_dbscan" output="screen">
+    <param name="cluster_tolerance" value="$(var cluster_tolerance)"/>
+    <param name="min_cluster_size" value="15"/>
+    <param name="max_cluster_size" value="100"/>
+  </node>
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen" args="-f radar_link"/>
+  
+  </launch>
